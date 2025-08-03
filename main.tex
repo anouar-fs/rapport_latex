@@ -1,0 +1,761 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{eurosym}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codeorange}{rgb}{1,0.49,0}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.96}
+\linespread{1.5}
+
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegray},
+    keywordstyle=\color{codeorange},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codegreen},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                   
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    xleftmargin=10pt,
+}
+\lstdefinelanguage{JavaScript}{
+  keywords={await, async, function, return, if, else, var, let, const, new, true, false},
+  keywordstyle=\color{codeorange}\bfseries,
+  ndkeywords={class, export, boolean, throw, implements, import, this},
+  ndkeywordstyle=\color{codegray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{codegreen}\ttfamily,
+  stringstyle=\color{codegreen},
+  morestring=[b]',
+  morestring=[b]",
+}
+
+\lstdefinelanguage{CSharp}{
+  language=C,
+  morekeywords={async, await, var, Task, string, public, private, using, new, override},
+}
+
+\lstdefinelanguage{Gherkin}{
+  keywords={Feature, Scenario, Given, When, Then, And, But, Background, Examples, Scenario Outline, Soit, Quand, Alors, Et},
+  keywordstyle=\color{codeorange}\bfseries,
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{""" }{ """},
+  commentstyle=\color{codegreen}\ttfamily,
+  morestring=[b]",
+  stringstyle=\color{codegreen},
+}
+
+\lstset{style=mystyle}
+\renewcommand\lstlistingname{Extrait de code}
+\renewcommand\lstlistlistingname{Liste des extraits de code}
+\begin{document}
+\setlength{\parskip}{0.5em}
+\setlist[itemize]{label=--}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {Chapitre \thesection}
+  {1em}
+  {\MakeUppercase}
+
+
+\begin{minipage}{0.4\textwidth}
+    \includegraphics[width=0.9\linewidth]{figures/Isima_Logo.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.5\textwidth}
+    \raggedleft
+    \includegraphics[width=0.4\linewidth]{figures/AXA_Logo.svg.png}
+\end{minipage}
+
+\vspace{2cm}
+
+\begin{center}
+    \Huge \textbf{Rapport de stage Master Informatique} \\[0.3cm]
+    \LARGE de 2\textsuperscript{ème} année de Master Informatique \\[0.3cm]
+    \Large Parcours : GLIA \\[0.3cm]
+    \large - Année 2024-2025 - \\[1.5cm]
+    
+    \Huge \textbf{Modernisation des outils de gestion de l’épargne à destination des réseaux de distributions et des clients AXA France} \\[0.5cm]
+    
+    \Large Présenté par : \textbf{Anouar ASAGH} \\[2cm]
+    
+    \begin{flushleft}
+        \textbf{Tuteur académique :} Yannick LOISEAU \hfill \textbf{Date de soutenance :} 03/09/2025 \\
+        \textbf{Tuteur entreprise :} Gregory LIMORATTO \hfill \textbf{Durée du stage :} 6 mois
+    \end{flushleft}
+    
+    \vfill
+\end{center}
+
+\section*{Introduction Générale}
+
+Dans le cadre de ma deuxième année de Master Informatique, parcours Génie Logiciel et Intégration d'Applications (GLIA) à l’Université Clermont Auvergne – ISIMA, j’ai eu l’opportunité d’effectuer un stage de six mois au sein du groupe AXA France, plus précisément dans l’entité Web Center située à Wasquehal. Ce stage s’inscrit dans la continuité de mon parcours d’ingénieur et constitue une étape déterminante pour consolider mes compétences techniques et approfondir ma compréhension des pratiques professionnelles en développement logiciel.
+
+L’objectif principal de ce stage était de contribuer à la modernisation des outils digitaux de gestion de l’épargne, à destination des clients et des conseillers d’AXA. Ce projet, stratégique pour l’entreprise, vise à harmoniser les parcours utilisateurs, optimiser les processus internes et améliorer la qualité des services numériques proposés. L’approche agile, les méthodologies collaboratives et l’environnement technologique avancé (ReactJS, .NET, microservices, CI/CD, tests automatisés) ont offert un cadre particulièrement formateur et stimulant.
+
+Ce rapport présente dans un premier temps le contexte du stage et l'organisation du projet, puis détaille les travaux réalisés ainsi que les compétences techniques mobilisées. Il se conclut par une réflexion sur les apports professionnels et personnels de cette expérience.
+
+
+\section{Contexte général du projet}
+\subsection{Présentation de l’organisme d’accueil}
+\subsubsection{AXA France IARD}
+
+AXA France IARD (Incendie, Accidents et Risques Divers) est une filiale du groupe AXA, leader mondial de l’assurance et de la gestion d’actifs. Cette entité est spécialisée dans les assurances de biens et de responsabilités, couvrant les besoins des particuliers comme ceux des professionnels (assurance auto, habitation, responsabilité civile, etc.). AXA France IARD joue un rôle central dans la protection des clients face aux risques du quotidien, tout en intégrant une démarche de qualité de service et d’innovation continue.
+
+Mon stage s’est déroulé au sein du Web Center de Wasquehal, un centre de compétences internes dédié au développement des solutions digitales pour AXA France. Ce pôle réunit des équipes pluridisciplinaires (chefs de projet, développeurs, UX/UI designers…) qui conçoivent, développent et maintiennent des applications web et mobiles à destination des clients, agents et collaborateurs du groupe. Le Web Center s’inscrit pleinement dans la stratégie de transformation numérique d’AXA, en apportant des solutions modernes, accessibles et sécurisées.
+
+\subsection{Contexte du projet}
+
+\subsubsection{Situation avant la modernisation}
+
+Avant la mise en place du projet de modernisation, les différents services d'AXA Web Center travaillaient souvent de manière isolée, avec des projets développés sur des plateformes et technologies variées. Cette fragmentation engendrait des difficultés pour assurer une cohérence globale, un suivi efficace des évolutions, et une maintenance simplifiée. Par exemple, une même fonctionnalité pouvait être développée plusieurs fois sur des outils différents, ce qui alourdissait le travail des équipes.
+
+\subsubsection{Inconvénients et motivations}
+
+Cette situation présentait plusieurs inconvénients majeurs : 
+\begin{itemize}
+    \item \textbf{Complexité de gestion et maintenance :} Chaque application étant développée différemment, il fallait des compétences variées et du temps pour corriger un bug ou mettre à jour une fonctionnalité, ce qui ralentissait la réactivité.
+    \item \textbf{Délais de livraison plus longs :} Le manque de coordination entre équipes entraînait souvent des retards, car certains développements dépendaient d’autres qui n’étaient pas encore finalisés.
+    \item \textbf{Expérience utilisateur incohérente :} Les clients et agents pouvaient avoir des interfaces et parcours différents selon le service utilisé, ce qui créait de la confusion et réduisait la satisfaction.
+\end{itemize}
+Ces défis ont motivé la volonté d’unifier les projets au sein d’une plateforme commune, pour optimiser le travail collectif et garantir une qualité homogène.
+
+\subsubsection{Objectifs du projet}
+
+Le projet vise à :
+\begin{itemize}
+    \item \textbf{Créer une plateforme unifiée :} Centraliser les développements permet de mutualiser les ressources et d'éviter les doublons. Par exemple, un composant de connexion utilisateur sera partagé par toutes les applications.
+    \item \textbf{Favoriser la collaboration grâce aux méthodologies agiles :} En adoptant des méthodes agiles, les équipes peuvent mieux s’organiser, s’adapter rapidement aux changements et livrer plus fréquemment des améliorations.
+    \item \textbf{Améliorer la qualité des applications :} En standardisant les pratiques de développement et en automatisant les tests, on garantit une meilleure fiabilité des solutions proposées aux utilisateurs.
+    \item \textbf{Réduire les coûts et accélérer les cycles de développement :} La réutilisation des composants et une meilleure organisation diminuent les efforts nécessaires pour chaque nouvelle fonctionnalité, ce qui permet d’être plus compétitif.
+\end{itemize}
+Ainsi, ce projet s’inscrit dans une dynamique d’innovation continue et vise à faire du Web Center un acteur majeur de la transformation digitale du groupe AXA.
+
+\subsection{Architecture fonctionnelle du projet}
+
+Le schéma ci-dessous illustre l'architecture fonctionnelle d’un parcours phygital mis en œuvre chez AXA, dans le cadre de la souscription de produits d’épargne. Ce parcours associe à la fois les canaux physiques (conseillers) et digitaux (interfaces clients ou experts) pour offrir une expérience fluide, pilotée par un orchestrateur central.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/architecture_scenario_phygital.png}
+  \caption{Architecture fonctionnelle du parcours client phygital}
+\end{figure}
+
+\noindent
+Tout débute par un conseiller (distributeur) qui initie le parcours à travers le CRM \textbf{Salesforce}, en lien avec le système interne \textbf{SICL}. Ce dernier contient les données contractuelles du client. Une fois la demande lancée, elle est transmise aux \textbf{services digitaux de l’épargne}, qui agissent comme point d’entrée vers l’orchestration métier.\\
+\noindent
+Le cœur du dispositif repose sur la brique \textbf{easyEpargne}, orchestrateur applicatif central. Son rôle est de piloter la logique du parcours : il gère les différentes étapes, appelle dynamiquement les services nécessaires, assure le suivi du dossier en temps réel et garantit la bonne progression des actions côté client ou conseiller. Cette orchestration repose sur une architecture modulaire, conçue pour être maintenable et évolutive.
+\\
+\noindent
+L’interface utilisateur se décline selon les besoins :
+\begin{itemize}
+  \item \textbf{UX Client} : accessible depuis l’espace client \textit{MonAXAWeb} ou l’application \textit{AXA+}, elle permet au client de visualiser et poursuivre son parcours en autonomie
+  \item \textbf{UX Expert} : utilisée par les conseillers, elle propose une vision enrichie du dossier pour accompagner le client en temps réel
+  \item \textbf{API XP} : joue un rôle de médiateur entre les interfaces et les services métier, assurant la cohérence et la standardisation des échanges.
+\end{itemize}
+\\
+\noindent
+D’autres briques viennent enrichir l’expérience et garantir la continuité du parcours :
+\begin{itemize}
+  \item \textbf{WAC (Workflow d’Activation Commerciale)} pour le suivi du statut du parcours en interne
+  \item \textbf{Agenda partagé} pour planifier des rendez-vous entre client et conseiller ;
+  \item \textbf{eSign} pour la signature électronique sécurisée des documents
+  \item \textbf{SON} et \textbf{SDJ}, systèmes de GED (Gestion Électronique des Documents) pour l’archivage et la traçabilité ;
+  \item \textbf{Modules métier} comme \textbf{RSDP}, \textbf{LME} ou \textbf{ROE}, sollicités selon les besoins de contrôle métier ou réglementaire
+\end{itemize}
+
+
+
+\section{Organisation du travail}
+\subsection{Méthodologie de travail agile}
+Chez AXA, et plus précisément au sein de notre ’équipe, le cadre de travail repose sur la méthodologie Scrum, adoptée pour structurer l’ensemble du processus de développement. L’objectif est de minimiser le gaspillage, c’est-à-dire toute activité consommant des ressources sans valeur directe pour le client. Cette approche permet d'accélérer la livraison de valeur en se concentrant sur l’essentiel, tout en s’adaptant rapidement aux retours des testeurs.
+
+Le rythme est basé sur des sprints de deux semaines, appelés localement cadences. Chaque cadence débute par un Sprint Planning, d’une durée de 30 à 45 minutes. Durant cette réunion, les membres de l’équipe se réunissent pour examiner les cartes disponibles sur l’outil de gestion Jira, priorisées par le Product Owner. Chaque fonctionnalité est analysée, discutée collectivement, puis estimée en complexité. Le but est de composer un backlog de sprint réaliste et aligné sur les objectifs métier.
+
+Le Daily Stand-up, rituel quotidien de 15 minutes, se tient chaque matin à une heure fixe. Chaque membre y partage ce qu’il a fait la veille, ce qu’il compte faire aujourd’hui, et s’il rencontre des blocages. Ce moment rapide et structuré favorise la synchronisation de l’équipe et la détection précoce des problèmes. Exceptionnellement, le jour du Sprint Planning, le Daily est remplacé par celui-ci.
+
+En fin de cadence, une Rétrospective est organisée, souvent durant toute une matinée. Cette réunion vise à prendre du recul sur la manière dont l’équipe a fonctionné, à discuter des difficultés techniques ou organisationnelles rencontrées, et à proposer des actions concrètes d’amélioration continue. Par exemple, dans mon équipe, une rétrospective a permis d’identifier que certains besoins manquaient de clarté et que ces besoins étaient souvent instables, ce qui entraînait des difficultés lors de leur développement.
+
+En complément de ces rituels, un PI Planning est organisé mensuellement. Il s’agit d’un événement à l’échelle de plusieurs équipes, réunissant les développeurs, les Product Owners, les UX designers, les leads techniques et d’autres parties prenantes. Il se déroule généralement sur une journée entière et permet de synchroniser les roadmaps, d’identifier les dépendances inter-équipes, de définir les jalons à atteindre, et de partager une vision commune des priorités du mois. Ce rendez-vous joue un rôle essentiel pour maintenir la cohérence entre les équipes tout en gardant une certaine agilité locale.
+\subsection{Rôles et organisation de l’équipe}
+
+L’équipe dans laquelle j’ai été intégré est structurée selon une organisation agile, mettant en avant la collaboration entre différents profils complémentaires. Chaque membre de l’équipe joue un rôle bien défini dans le cycle de vie des fonctionnalités, depuis la conception jusqu’à la mise en production, en passant par la validation. Voici un aperçu détaillé des principaux rôles présents dans l’équipe et de leurs responsabilités.
+
+\paragraph{Le Product Owner (PO)} 
+Le Product Owner est un acteur clé de l’équipe. Il est le lien entre les besoins métiers et les équipes techniques. Sa mission est d’exprimer clairement les besoins fonctionnels à travers des \textit{User Stories (cartes)}, de les prioriser en fonction de la valeur métier, et de s’assurer que les livrables sont conformes aux attentes.
+
+Au sein de notre équipe, le PO joue plusieurs rôles concrets et opérationnels :
+\begin{itemize}
+  \item Il anime les rituels agiles tels que le \textit{Sprint Planning}, les \textit{Daily Stand-up}, la \textit{Rétrospective} ainsi que le \textit{PI Planning}.
+  \item Il est responsable de la rédaction des cartes dans l’outil de gestion, en veillant à inclure toutes les informations nécessaires : contexte, objectifs métier, critères d’acceptation, contraintes techniques éventuelles.
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/ExempleUs.PNG}
+  \caption{Exemple de carte User Story avec description et critères d’acceptation}
+\end{figure}
+  \item Il assigne les cartes aux développeurs et planifie leur implémentation dans les sprints à venir.
+  \item Il organise les réunions \textit{3A} (Atelier d’Affinage et d’Alignement) avec le développeur et le testeur pour clarifier les besoins, anticiper les cas limites, et s’assurer d’une compréhension commune.
+\end{itemize}
+
+\paragraph{Les développeurs full-stack}
+L’équipe de développement se compose principalement de développeurs full-stack, capables d’intervenir à la fois sur le front-end et le back-end des applications. Leurs rôles incluent :
+\begin{itemize}
+  \item Implémenter les \textit{User Stories} selon les spécifications fonctionnelles et techniques,
+  \item Participer aux revues de code pour garantir la qualité du code,
+  \item Collaborer étroitement avec les testeurs,
+  \item Échanger avec le PO pour lever les ambiguïtés,
+  \item Intégrer leurs développements via une démarche d’intégration continue,
+  \item Participer activement aux rituels agiles : \textit{daily}, \textit{sprint planning}, \textit{rétrospective}.
+\end{itemize}
+
+\paragraph{Les testeurs QA}
+Les testeurs jouent un rôle essentiel dans la qualité des livrables. Ils sont responsables de :
+\begin{itemize}
+  \item Rédiger des scénarios de test en fonction des critères d’acceptation,
+  \item Préparer des jeux de données spécifiques aux scénarios de test,
+  \item Exécuter les tests manuels et parfois automatisés,
+  \item Identifier les anomalies et créer des cartes \textit{bug},
+  \item Valider les corrections apportées par les développeurs,
+  \item Participer aux réunions \textit{3A} pour anticiper les cas limites.
+\end{itemize}
+
+\paragraph{Le designer UX/UI}
+Le designer UX/UI conçoit des interfaces respectant l’identité visuelle d’AXA et assurant une expérience utilisateur fluide :
+\begin{itemize}
+  \item Conception des maquettes respectant l’ergonomie et les besoins métiers,
+  \item Respect du \textit{design system} d’AXA,
+  \item Déclinaison des interfaces sur plusieurs formats (desktop, tablette, mobile),
+  \item Échanges réguliers avec le PO et les développeurs pour ajustements ou validations.
+\end{itemize}
+
+
+\subsection{Outils de collaboration et de suivi}
+
+Au sein de l’équipe, plusieurs outils collaboratifs sont utilisés pour structurer le travail, assurer la traçabilité des tâches et favoriser une communication fluide entre les membres de l’équipe, en accord avec les principes de la méthode agile.
+
+\begin{itemize}
+  \item \textbf{Azure DevOps} : utilisé principalement pour le versionnage du code et la gestion des pull requests. Il permet d’effectuer des revues de code structurées où chaque développeur peut proposer des améliorations, laisser des commentaires ou signaler d’éventuelles anomalies avant qu’une modification ne soit intégrée dans la branche principale. Ce processus garantit la qualité et la maintenabilité du code livré.
+
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/Capture4.PNG}
+  \caption{Interface Azure DevOps : gestion des Pull Requests}
+\end{figure}
+
+  \item \textbf{Ajir (Jira adapté à AXA)} : outil central de gestion des tâches. Il permet de créer, suivre et organiser les cartes (user stories, bugs, tâches techniques, etc.) tout au long des sprints. Chaque carte est associée à un développeur, un testeur et parfois un UX designer. Des champs spécifiques sont utilisés pour décrire les besoins métier, les critères d’acceptation et l’historique des échanges.
+
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/CaptureAjir.PNG}
+  \caption{Tableau de bord Ajir avec les User Stories classées par statut}
+\end{figure}
+
+  \item \textbf{Confluence} : espace de documentation collaborative, utilisé pour partager des guides techniques, des comptes rendus de réunions, des règles de développement ou encore les résultats de tests. Il permet de centraliser l'information utile à l’équipe et de capitaliser sur les retours d'expérience.
+
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/Confluence.PNG}
+  \caption{Interface Confluence : espace de documentation collaborative}
+\end{figure}
+
+  \item \textbf{Microsoft Teams} : outil de communication instantanée utilisé au quotidien pour échanger rapidement entre les membres de l’équipe. Il facilite aussi l’organisation de réunions en ligne (Daily, Rétro, PI Planning) et le partage d’écran pour résoudre ensemble certains blocages techniques ou fonctionnels.
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/microsoftTeams.png}
+  \caption{Extrait d’une maquette Figma utilisée dans le projet}
+\end{figure}
+
+  \item \textbf{Draft.io} : outil visuel utilisé notamment lors des rétrospectives d’équipe. Il permet de créer des tableaux interactifs où chaque membre peut glisser des post-its virtuels pour partager son ressenti, identifier ce qui a bien ou moins bien fonctionné, et proposer des pistes d’amélioration.
+
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/DraftIo.png}
+  \caption{Extrait d’une maquette Figma utilisée dans le projet}
+\end{figure}
+
+  \item \textbf{Figma} : outil de design collaboratif employé par les UX/UI designers pour concevoir les interfaces des applications. Les maquettes sont créées en respectant le Design System d’AXA, les contraintes d’accessibilité et les différents formats d’écran. Les développeurs peuvent accéder directement aux maquettes pour en extraire les spécifications visuelles (dimensions, couleurs, polices, etc.).
+
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/Figma.PNG}
+  \caption{Extrait d’une maquette Figma utilisée dans le projet}
+\end{figure}
+
+
+\end{itemize}
+
+\section{Analyse des besoins et conception}
+
+\subsection{Processus de cadrage fonctionnel : les ateliers 3A}
+Avant le lancement de chaque développement fonctionnel, l’équipe DT2 chez AXA suit une démarche rigoureuse d’analyse des besoins, matérialisée par un rituel appelé \textbf{3A} (Analyse, Alignement, Affinage). Il s’agit d’un atelier collaboratif qui réunit les parties prenantes clés d’un projet autour d’une même table : le Product Owner (PO), un ou plusieurs développeurs, un testeur (QA), ainsi qu’un UX designer. L’objectif principal de ces ateliers est de garantir une compréhension commune de la fonctionnalité à réaliser, d’identifier les éventuels cas limites, et de définir un cadre clair avant de passer au développement.
+
+Durant les 3A, les participants examinent en détail les besoins métiers liés à la fonctionnalité. Les règles de gestion sont discutées, les flux utilisateurs sont simulés, et les contraintes techniques sont anticipées. Ce moment d’échange est crucial pour assurer la cohérence entre les intentions métier, les maquettes UX, les exigences techniques et les critères de test. De cette manière, les ambiguïtés sont levées très en amont et les retours ultérieurs sont minimisés.
+
+Le livrable principal issu de ces ateliers est souvent un ensemble de scénarios concrets, représentés visuellement via des outils comme Draft.io. Ces scénarios illustrent des cas d’usage réels ou limites de l’utilisateur final, permettant de mieux cerner le périmètre exact de la fonctionnalité à implémenter.
+
+\subsection{Utilisation de l’Example Mapping pour structurer les besoins}
+Une pratique complémentaire largement utilisée lors des ateliers 3A est le \textbf{Example Mapping}. Cet outil visuel aide à clarifier les règles métier à travers des exemples précis, organisés selon un schéma de couleurs : une \textit{User Story} (jaune), des \textit{Règles métier} (bleu), et des \textit{Exemples concrets} (vert). Cette méthode permet de décliner une fonctionnalité complexe en plusieurs comportements simples, testables, et compréhensibles pour tous les membres de l’équipe.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/DraftUs.png}
+  \caption{Example Mapping utilisé pendant un atelier 3A pour cadrer une User Story}
+\end{figure}
+
+Chaque règle métier fait l’objet d’un ou plusieurs exemples concrets exprimés en langage naturel. Ces exemples sont souvent utilisés comme base pour écrire plus tard des scénarios de test automatisés ou manuels. Dans le cas illustré ci-dessus, la User Story "Pouvoir renseigner les montants VI/VLP avant le DDC" est associée à plusieurs règles et exemples, comme l’accès à l’étape "Montant", la gestion des erreurs de saisie ou encore l’enregistrement des valeurs.
+
+\subsection{Formalisation des besoins : spécifications fonctionnelles et Confluence}
+Une fois les règles métier clarifiées lors du 3A, le Product Owner documente l’ensemble des éléments dans l’espace de documentation Confluence. Ce dernier centralise toutes les informations nécessaires pour que les développeurs et testeurs puissent implémenter la carte de manière autonome. On y retrouve notamment :
+
+\begin{itemize}
+  \item Une description détaillée de la fonctionnalité,
+  \item Les champs concernés et leurs valeurs attendues (inputs utilisateur, réponses API, etc.),
+  \item Les règles de validation métier ou techniques,
+  \item Les cas limites ou interdits,
+  \item Les maquettes Figma validées par l’équipe UX.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/UserStory.png}
+  \caption{Extrait d’une spécification fonctionnelle issue de Confluence}
+\end{figure}
+
+Ce document sert également de point de départ pour la rédaction des scénarios de test. Même si les fichiers Gherkin ne sont pas abordés ici, les critères d’acceptation sont soigneusement décrits pour couvrir l’ensemble des cas à tester, du comportement normal aux erreurs attendues. Ces critères sont aussi un moyen de dialogue entre développeurs et testeurs pour s’aligner sur les attendus de la fonctionnalité.
+
+\subsection{Maquettes, validations UX et contraintes techniques}
+L’un des éléments centraux de la phase de conception est le travail autour des \textbf{maquettes UX/UI}. Celles-ci sont élaborées sur \textbf{Figma} par le designer de l’équipe, en tenant compte des contraintes d’accessibilité, de lisibilité, et de cohérence avec le Design System d’AXA. Les maquettes permettent de visualiser le parcours utilisateur, d’anticiper les comportements interactifs (états actifs, désactivés, erreurs, focus clavier...), et de valider l’enchaînement des étapes.
+
+Durant les ateliers 3A, ces maquettes sont parcourues collectivement. Les développeurs peuvent ainsi anticiper les contraintes de mise en œuvre, les testeurs peuvent identifier les cas particuliers à valider, et le PO peut expliciter certaines intentions métier. Si nécessaire, les maquettes sont ajustées pour mieux correspondre aux capacités techniques du système ou aux retours métier.
+
+cette phase de conception permet aussi de définir les \textbf{contraintes techniques} : structures de données, formats d’API, règles de validation, configuration des orchestrateurs, points d’intégration avec des modules tiers, etc. Tous ces éléments sont discutés dès cette étape afin d’éviter des retours coûteux en phase de développement.
+
+\vspace{0.5cm}
+la phase d’analyse fonctionnelle chez AXA repose sur une méthode rigoureuse et collaborative, articulée autour des ateliers 3A, de l’Example Mapping, des spécifications fonctionnelles et des maquettes UX. Cette étape constitue une véritable fondation pour le reste du cycle de développement, en assurant une compréhension partagée, des critères clairs et une qualité homogène des livrables.
+
+
+\section{Développements réalisés}
+
+\subsection{Retranscription textuelle adaptée à l'utilisateur : accessibilité renforcée}
+
+Dans le cadre de l'amélioration continue de l'expérience utilisateur, notamment pour répondre aux exigences d’accessibilité identifiées lors d’un audit externe, une nouvelle fonctionnalité a été implémentée afin de proposer une \textbf{retranscription textuelle personnalisée} des vidéos de présentation de l’offre d’épargne.
+
+L’objectif de cette User Story était double :
+\begin{itemize}
+  \item permettre aux utilisateurs en situation de handicap (ex. : déficience auditive ou visuelle) d’accéder à une version textuelle équivalente au contenu audiovisuel,
+  \item adapter dynamiquement cette retranscription en fonction des informations propres au client, issues de son profil de souscription.
+\end{itemize}
+
+\paragraph{} Ainsi, lorsqu’un utilisateur active l’option « Vidéo retranscrite en texte », un bloc de texte structuré est affiché sur la page, reprenant les différentes étapes du discours habituellement prononcé dans la vidéo. Ce contenu est entièrement généré dynamiquement, à partir des données disponibles dans les APIs métier \texttt{/affaire-nouvelle}, \texttt{/connaissance-client} et \texttt{/profil-epargnant}.
+
+\paragraph{} Plusieurs règles métiers spécifiques sont utilisées pour formater cette retranscription :
+\begin{itemize}
+  \item l’objectif du placement (\texttt{projetEpargne.typeProjet}) est affiché sous forme lisible (ex. : « de préparer votre retraite »),
+  \item le montant de versement programmé (\texttt{vlp}) permet d’adapter le discours selon qu’il est nul ou supérieur à zéro,
+  \item le profil d’épargnant (\texttt{GP}, \texttt{P4}, \texttt{F2}, etc.) détermine le bloc de contenu affiché (par exemple, gestion personnelle ou convention clé en main),
+  \item les conventions telles que \texttt{Piano Mix}, \texttt{Crescendo Croissance}, etc., déclenchent l’affichage conditionnel de certains paragraphes sur la composition de l’épargne (fonds croissance, support euros...).
+\end{itemize}
+
+\paragraph{} Cette retranscription vise donc à garantir l’accès à l’information, même en l’absence de la vidéo, tout en offrant une expérience cohérente et personnalisée. L’ensemble du texte est également optimisé pour les lecteurs d’écran, respectant les normes d’accessibilité RGAA.
+
+\paragraph{} Ce développement s’inscrit dans une démarche inclusive, alignée avec les engagements RSE du groupe AXA et les obligations légales liées à l’accessibilité des services numériques. Il participe aussi à l’amélioration de l’utilisabilité pour tous, au-delà des cas de handicap strict.
+
+
+
+\subsection{Développement de l’étape \textit{Montants} – Versements VI/V}
+
+Dans le cadre de la convergence des parcours digitaux de souscription, un atelier métier a mis en évidence la nécessité de créer une nouvelle étape dédiée à la saisie des montants d’investissement : \textbf{l’étape ``Montants''}. Cette évolution visait à permettre au client de renseigner les montants de \textit{Versement Initial (VI)} et de \textit{Versement Libre Programmée (VLP)} avant le Devoir de Conseil (DDC), tout en assurant une continuité logique avec les données pré-remplies issues de la landing page.
+
+J’ai été chargé du développement complet de cette nouvelle page côté front-end, incluant la structure des composants React, les règles de validation du formulaire, la gestion des états d’erreur, ainsi que l’intégration des API de lecture et d’écriture via l’orchestrateur.
+
+L’implémentation a débuté par la mise en place de la structure de la page à partir des maquettes UX, avec l'intégration des champs de saisie pour le VI et le VLP, un bloc d’aide interactif, les boutons de navigation, et les messages d’erreur conditionnels. Des règles métier strictes m’ont été fournies : par exemple, un montant VI inférieur à 300\,\euro{} devait bloquer l’étape et afficher un message spécifique. Ces règles ont été intégrées via un système de validation côté front, testé avec des fichiers dédiés \texttt{validate.spec.tsx}.
+
+Une attention particulière a été portée à la \textbf{persistance des données} : si un client quitte le parcours puis y revient, les montants précédemment saisis doivent être restaurés. Cela a nécessité l’utilisation de la méthode \texttt{GET /affaire-nouvelle/\{numeroDossier\}} pour l’affichage, et \texttt{PATCH /affaire-nouvelle/\{numeroDossier\}} pour l’enregistrement côté back, que j’ai vérifiés à travers des tests d’intégration (\texttt{replace.spec.tsx}).
+
+Pour garantir une qualité optimale, j’ai mis en place plusieurs fichiers de tests automatisés :
+\begin{itemize}
+  \item \texttt{show.spec.tsx} : pour tester le rendu des composants.
+  \item \texttt{validate.spec.tsx} : pour vérifier la robustesse de la validation.
+  \item \texttt{replace.spec.tsx} : pour assurer la communication avec l’API.
+  \item \texttt{navigate.spec.tsx} : pour valider la navigation entre les étapes.
+\end{itemize}
+
+Enfin, j’ai ajouté le \textbf{tag analytics} spécifique à cette étape (\texttt{xiti\_xtpage = "phygital\_assurance\_vie::etape\_1\_montants::montants"}), permettant à l’équipe Data d’analyser la fréquentation et les interactions sur la page (temps passé, clics, rebonds, etc.).
+
+\subsection{Ajout de l’étape \textit{Rappel-Montants}}
+
+Afin d’améliorer la cohérence entre les objectifs du client et ses capacités d’épargne, une nouvelle étape a été introduite après la synthèse du Devoir de Conseil (DDC) : \textbf{l’étape ``rappel-montants''}. Cette évolution s’inscrit dans une logique de double validation des montants de versement initial (VI) et de versement libre programmé (VLP), en permettant au client de revoir, modifier ou confirmer ses choix avant la souscription finale.
+
+J’ai pris en charge l’intégration complète de cette nouvelle page côté front-end, réutilisant une partie des composants déjà développés pour l’étape précédente \texttt{montants}, tout en y apportant les ajustements nécessaires aux nouvelles règles métier. Cette réutilisation s’est accompagnée d’une refactorisation des composants fonctionnels pour les rendre plus modulaires et dynamiques selon l’étape active.
+
+\paragraph{Récupération et préremplissage des données}  
+Les valeurs de VI et VLP sont automatiquement récupérées via la requête \texttt{GET /affaire-nouvelle/\{numeroDossier\}}, afin d’être préremplies sur la page. Si l’utilisateur effectue une modification, une requête \texttt{PATCH} est déclenchée à la validation, comme sur l’étape précédente.
+
+\paragraph{Nouvelle logique métier : capacité d’épargne}  
+La principale nouveauté de cette page est l’apparition d’une bulle informative conditionnelle, calculée selon la capacité d’épargne mensuelle du client, récupérée depuis \texttt{connaissance-client.informationsRevenusCharges}. Selon la comparaison entre cette capacité et le montant mensuel saisi (VLP), une infobulle dynamique affiche l’un des deux messages suivants :
+\begin{itemize}
+  \item ``Votre capacité d’épargne est respectée'' si le VLP est inférieur ou égal à la capacité.
+  \item ``Votre capacité d’épargne est insuffisante'' si le VLP dépasse cette capacité.
+\end{itemize}
+Cette logique a nécessité un appel croisé à deux API (Affaire Nouvelle et Connaissance Client), avec un mapping métier appliqué dans le composant React.
+
+\paragraph{Règles d’affichage spécifiques}  
+Cette étape a également été soumise à de nouvelles contraintes fonctionnelles, notamment :
+\begin{itemize}
+  \item Le seuil des VLP a été abaissé à 100\,\euro{}, entraînant une mise à jour des règles de validation.
+  \item Si le VI dépasse 5000\,\euro{} ou le VLP annuel est supérieur à 1200\,\euro{}, l’adhésion en ligne est bloquée sur l’étape suivante (Offre).
+\end{itemize}
+
+\paragraph{Tests automatisés dédiés}  
+J’ai mis à jour ou dupliqué les tests existants pour les adapter à cette nouvelle étape :
+\begin{itemize}
+  \item \texttt{show.spec.tsx} : vérifie que les champs, bulles et messages sont correctement affichés.
+  \item \texttt{validate.spec.tsx} : s’assure du bon déclenchement des erreurs de validation.
+  \item \texttt{replace.spec.tsx} : confirme que les requêtes PATCH sont bien envoyées en cas de modification.
+  \item \texttt{navigate.spec.tsx} : vérifie que l’on accède bien à cette page depuis la synthèse DDC, et qu’on continue correctement vers l’offre.
+\end{itemize}
+
+\paragraph{Taggage analytics et accessibilité}  
+Un tag spécifique a été ajouté pour cette étape afin de permettre le suivi analytique du parcours via la plateforme Xiti, avec l’identifiant :\\
+\texttt{xiti\_xtpage = "phygital\_assurance\_vie::etape\_2\_montants::rappel\_montants"}
+\subsection{Ajout du champ \textit{Rôle du payeur} dans le parcours VSUP}
+
+Dans le cadre du parcours de Versement Supplémentaire (VSUP), une évolution fonctionnelle a été introduite afin de permettre à l’utilisateur d’indiquer si son compte bancaire est personnel ou joint. Cette information, essentielle pour l’injection du dossier dans le système Nova, a nécessité une intervention à plusieurs niveaux de l’architecture applicative, aussi bien côté front-end que côté back-end.
+
+Sur la partie \textbf{back-end}, une énumération C\# explicite \texttt{RolePayeur} a été introduite pour encadrer les deux valeurs possibles : \texttt{CompteSouscripteur} et \texttt{CompteJoint}. Ce champ a été ajouté dans le DTO \texttt{CoordonneesBancairesVsupDTO}, ainsi que dans le modèle métier correspondant. Il a ensuite été intégré dans les trois méthodes clés de l'API \texttt{/versement-supplementaire/\{numeroDossier\}}, chacune assurant un rôle spécifique :
+
+\begin{itemize}
+  \item \textbf{POST} : enregistrement initial du \texttt{rolePayeur} lors de la création du dossier.
+  \item \textbf{PATCH} : mise à jour de la valeur si l’utilisateur modifie son choix en cours de parcours.
+  \item \textbf{GET} : pré-remplissage automatique du champ si l’utilisateur revient ultérieurement sur la page.
+\end{itemize}
+
+Un validateur a été mis en place afin de garantir que la valeur fournie correspond bien à l’une des deux valeurs autorisées. En cas d’incohérence, une erreur de type \textit{valeur inattendue} est retournée. La robustesse de cette évolution a été assurée par la mise à jour des tests unitaires (vérification du mapping DTO $\leftrightarrow$ modèle) et des tests d’intégration, incluant notamment des scénarios de patch avec une valeur correcte et d'autres volontairement invalides.
+
+Côté \textbf{front-end}, un composant a été ajouté afin de permettre à l’utilisateur de sélectionner son type de compte. La valeur choisie est ensuite transmise via un appel \texttt{PATCH} à l’API XP au moment de la validation de l’étape. Une logique de pré-remplissage a également été intégrée : lors de la navigation entre les étapes ou d’une reconnexion, le champ est automatiquement alimenté avec la dernière valeur enregistrée. Par ailleurs, un contrôle de validation a été mis en place, empêchant l’utilisateur de continuer tant qu’aucune réponse n’est fournie.
+
+
+\subsection{Pré-remplissage automatique de la question ``Détenez-vous un patrimoine ?''}
+
+L’une des évolutions les plus significatives apportées dans le cadre du parcours VSUP a concerné l’automatisation du pré-remplissage de la question ``Détenez-vous un patrimoine financier ?'' identifiée par le code LME \texttt{20305810319} dans le Devoir de Conseil (DDC). Conformément à la logique métier, tout client entamant un versement supplémentaire détient déjà un contrat d’assurance-vie et doit donc, par déduction, être considéré comme détenteur d’un patrimoine financier.
+
+Cependant, cette automatisation soulevait plusieurs contraintes techniques. En particulier, l’architecture du projet (API XP) repose sur un ensemble de microservices totalement découplés : chaque application est autonome et doit pouvoir être construite indépendamment. Il n’était donc pas envisageable de faire dépendre le module VSUP du module DDC pour effectuer la mise à jour des réponses. Cette contrainte a motivé une conception spécifique permettant au module VSUP de piloter lui-même la synchronisation de cette donnée, tout en garantissant la cohérence métier.
+
+L’approche adoptée consiste à déclencher deux traitements complémentaires lors de la création du dossier VSUP (\texttt{POST}). Tout d’abord, un appel de type \texttt{refresh} est effectué vers le service RDSP pour récupérer les données DDC les plus récentes. L’objectif ici est de comparer les dates de modification entre les réponses stockées en base et celles issues de RDSP. Si RDSP contient une version plus récente, alors ses données sont considérées comme prioritaires, et la base est automatiquement mise à jour. Ce mécanisme de synchronisation préventive permet d’éviter l’écrasement involontaire d’informations valides par des données obsolètes.
+
+Une fois le \texttt{refresh} effectué, une opération de \texttt{patch} est conditionnellement appliquée pour forcer la réponse ``Oui'' à la question du patrimoine, si ce n’est pas déjà le cas. Pour réaliser cette opération sans couplage entre les modules, les méthodes de \texttt{refresh} et de mise à jour du DDC ont été directement implémentées au sein du module VSUP. Afin de construire dynamiquement le \texttt{JsonPatch} attendu par l’API, un service générique a été développé dans un module commun partagé, chargé de générer un objet de type \texttt{ConnaissanceClientDtoOperation} avec les paramètres requis (chemin, opération, valeur).
+
+L'extrait suivant représente la structure de l’opération JSONPatch transmise :
+\begin{lstlisting}[language=JSON, caption={Structure du JSONPatch envoyé par le module VSUP}, label={lst:vsup_patch}]
+[
+  {
+    "op": "replace",
+    "path": "/DevoirDeConseil/20305810319",
+    "value": "1"
+  }
+]
+\end{lstlisting}
+
+Cette opération est ensuite transmise au repository VSUP qui se charge de l’appel à l’orchestrateur pour la mise à jour effective. Ce choix architectural assure une parfaite autonomie du module VSUP, tout en respectant les exigences fonctionnelles et les règles de dépendances interservices imposées par l’organisation microservices.
+
+\paragraph{Couverture de tests.}  
+Afin de garantir la fiabilité et la non-régression de cette évolution critique, une série de tests a été mise en place à différents niveaux de la pyramide de test : tests unitaires, tests d'intégration, et tests fonctionnels en Gherkin.
+
+Les \textbf{tests unitaires} ont principalement ciblé les appels aux services externes (orchestrateur RDSP) et les comportements attendus en cas d'erreur. Plus précisément, les tests ont permis de vérifier :
+
+\begin{itemize}
+  \item que le service \texttt{GetConnaissanceClientRefreshAsync} est bien appelé une fois lors de la création du dossier VSUP ;
+  \item que le service \texttt{UpdateConnaissanceClientAsync} est bien invoqué avec les bonnes opérations (objet JSONPatch) ;
+  \item que les exceptions levées par ces services sont correctement interceptées et relancées si nécessaire.
+\end{itemize}
+
+Voici un extrait de test unitaire illustrant la vérification de l’appel au service de refresh~:
+\begin{lstlisting}[language=CSharp, caption={Test unitaire de l'appel au service de refresh}, label={lst:test_refresh}]
+await _vsupRepository.RefreshConnaissanceClientAsync(DummyIdAbonne, CancellationToken.None);
+
+_orchestrateurClientMock.Verify(
+  m => m.GetConnaissanceClientRefreshAsync(
+    DummyIdAbonne, 
+    OrigineDemande.Client, 
+    It.IsAny<CancellationToken>()), 
+  Times.Once);
+\end{lstlisting}
+
+Les \textbf{tests d’intégration}, quant à eux, ont permis de valider que les opérations générées sont bien transmises à l’orchestrateur au format attendu. Cela inclut notamment la construction correcte du \texttt{JsonPatch} contenant l’opération \texttt{replace} sur le chemin \texttt{/DevoirDeConseil/20305810319} avec la valeur \texttt{"1"} (représentant la réponse ``Oui'').
+
+\paragraph{Validation fonctionnelle.}  
+Une validation complète a également été intégrée dans la campagne de tests comportementaux (BDD) à l’aide de scénarios Gherkin. L’un des scénarios les plus représentatifs est celui qui teste la création du dossier VSUP pour un client connecté. Il vérifie notamment que la réponse à la question ``Détenez-vous un patrimoine financier ?'' est automatiquement pré-renseignée à ``Oui'', conformément à la logique métier.
+
+Voici le scénario complet validé lors de la campagne d’intégration continue :
+
+\begin{lstlisting}[language=Gherkin, caption={Scénario Gherkin de vérification du pré-remplissage de la question patrimoine}, label={lst:gherkin_patrimoine}]
+Scenario: Creer le dossier VSUP pour le client connecte
+
+    Et le client n'a pas de VSUP
+
+    Quand une demande de creation du dossier VSUP est envoyee
+
+    Alors le dossier VSUP est renvoye
+
+    Et l'identifiant du dossier est recupere
+
+    Et la question patrimoine a bien ete pre-renseignee a "1" dans le devoir de conseil
+\end{lstlisting}
+
+Ce scénario est ensuite relié à un bloc \texttt{Then} de type \texttt{StepDefinition}, dans lequel l’égalité entre l’opération attendue et celle réellement transmise est vérifiée à l’aide de la bibliothèque \texttt{FluentAssertions}. Cela permet de s’assurer que le patch construit automatiquement est bien conforme au besoin métier.
+
+\subsection{Restitution dynamique de la synthèse de versement VSUP}
+
+L’un des objectifs clés du parcours de versement supplémentaire est d’afficher une synthèse complète et fiable des informations saisies par le client avant validation. Cette synthèse, initialement codée en dur, a été entièrement rendue dynamique. Le développement a ainsi été mené sur deux volets complémentaires : côté back-end et côté front-end.
+
+\paragraph{Exposition des données dans l’API XP.}  
+Toutes les données constituant la synthèse ont été remontées depuis le microservice \texttt{OEI} vers l’API XP via les DTO du domaine \texttt{versement-supplementaire}. Il s'agit notamment :
+
+\begin{itemize}
+  \item du libellé du contrat et de son identifiant : \texttt{informationsContrat.libelleProduit}, \texttt{idContrat},
+  \item du montant brut saisi par le client : \texttt{montantVersement},
+  \item du taux de frais récupéré dynamiquement depuis la route \texttt{contexte-contrat.tauxDeChargement},
+  \item du calcul du montant net et des frais,
+  \item du nom de la banque et de l’IBAN anonymisé,
+  \item de l’origine des fonds renseignée,
+  \item et du montant total du contrat avant et après versement (valeurs récupérées dynamiquement depuis Nova).
+\end{itemize}
+
+\paragraph{Consommation et affichage sur le front-end.}  
+Côté front, les données ont été intégrées dans le composant de synthèse à travers un appel à l’API XP. Le calcul du montant net et du montant des frais est effectué localement à partir du taux de chargement et du montant brut.
+
+Un test automatisé a été mis en place pour garantir la cohérence des données affichées dans la synthèse. Voici un extrait de ce test :
+
+\begin{lstlisting}[language=JavaScript, caption={Vérification de la synthèse de versement}, label={lst:test_vers}]
+test('doit afficher la synthese de la transaction du contrat', async () => {
+  const spyOntoTransactionType = vi.spyOn(transactionUtils, 'toTransactionType');
+
+  renderWithRoute([PATH_ROUTER.RECAPITULATIF_VERSEMENT]);
+  await waitForAppToBeReady(screen);
+
+  expect(spyOntoTransactionType).toBeCalledWith(vsup, vsup.montantVersement, vsup.tauxDeChargement);
+  expect(spyOntoTransactionType).toReturnWith(transaction);
+
+  screen.getByText('Montant brut');
+  screen.getByText('Montant net');
+  screen.getByText(/1 500 /);
+  screen.getByText(/1 432 /);
+});
+\end{lstlisting}
+
+\paragraph{Affichage conditionnel et anonymisation.}  
+Le champ IBAN est anonymisé sur l’interface en ne rendant visibles que les 6 premiers et 2 derniers caractères. De plus, l’origine des fonds est affichée sous forme de chaînes concaténées provenant d’un tableau d’énumérations (exemple : ``Vente d’un bien mobilier, Épargne salariale'').
+
+\paragraph{Calcul du montant total du contrat.}  
+Le montant total avant et après le versement est calculé en combinant les données de Nova et celles du DTO du versement :
+
+\begin{center}
+Montant total après versement = montantVersement + pMContrat
+\end{center}
+
+\subsection{Pré-calcul et affichage de la question Risque 4 dans le parcours DDC}
+
+Dans le cadre de l’amélioration du parcours de connaissance client, une nouvelle étape a été intégrée au formulaire du Devoir de Conseil : la \textbf{question Risque 4 (QUES0004)}. Celle-ci vise à estimer la part que représente un placement (de type versement initial, supplément, ou rachat partiel) par rapport au \textit{patrimoine financier total du souscripteur}.
+
+\paragraph{Objectif de l’US.}  
+L’objectif est de \textbf{pré-renseigner automatiquement cette question} afin de simplifier l’expérience utilisateur et d’éviter les erreurs de saisie. Si aucune réponse n’a encore été donnée à cette question dans \texttt{devoirDeConseil}, le système déclenche un calcul au chargement de l’étape.
+
+\paragraph{Règle de calcul.}  
+Le ratio est calculé selon la formule :
+\[
+\text{Ratio} = \frac{\texttt{montantVersementInitial}}{\texttt{patrimoineFinancierTotalSouscripteur}}
+\]
+
+Le résultat est ensuite mappé à une réponse codée selon la grille suivante :
+\begin{itemize}
+  \item Si le résultat est $< 10$ : réponse \texttt{REPOQ4RA} (4A),
+  \item Si le résultat est compris entre $10$ et $30$ : réponse \texttt{REPOQ4RB} (4B),
+  \item Si le résultat est $> 30$ : réponse \texttt{REPOQ4RC} (4C).
+\end{itemize}
+
+Cette opération est réalisée côté API XP Client (GET + PATCH sur la ressource \texttt{/connaissance-client/\{idAbonne\}}).
+
+\paragraph{Côté front-end.}  
+Une étape spécifique a été ajoutée dans le parcours DDC avec un composant React dédié, aligné avec la maquette UX. Le champ est affiché sous forme de boutons radio verticaux et pré-coché si une valeur est déjà présente. L'utilisateur peut modifier la réponse, déclenchant une requête PATCH et une invalidation du cache du profil de risque.
+
+Voici un extrait du composant montrant l'affichage du champ :
+
+\begin{lstlisting}[language=JavaScript, caption={Affichage de la réponse Risque 4}, label={lst:risque4_radio}]
+<Controller
+  name={questionRisque4Code}
+  rules={{ required: 'Vous devez sélectionner une réponse.' }}
+  control={control}
+  render={({ field }) => (
+    <RadioSelect
+      {...field}
+      type="vertical"
+      options={Array.from(responsesRisque4.entries()).map(([value, label]) => ({ value, label }))}
+      errorMessage={errors[questionRisque4Code]?.message}
+    />
+  )}
+/>
+\end{lstlisting}
+
+L’étape a été correctement \textbf{taggée}, et respecte l’ensemble des standards de navigation et d’accessibilité définis pour le parcours Phygital.
+
+\paragraph{Tests automatisés.}  
+Les tests front-end couvrent plusieurs cas :
+\begin{itemize}
+  \item affichage correct de la réponse pré-calculée,
+  \item validation de la réponse obligatoire,
+  \item modification de la valeur et vérification du PATCH envoyé,
+  \item navigation entre les étapes (retour et suivant),
+  \item invalidation du cache si réponse modifiée.
+\end{itemize}
+
+L’ensemble de ces tests utilise des mocks et un comparateur de \texttt{JSON Patch} pour s’assurer de la conformité des objets envoyés côté client.
+
+
+
+\section{Gestion de la qualité et validation}
+
+\subsection{Approche qualité chez AXA}
+Chez AXA, la qualité logicielle est au cœur des pratiques de développement. Elle est perçue non pas comme une étape isolée, mais comme une exigence transversale intégrée dès les premières phases du cycle de vie des applications. Cette vision s’inscrit dans une démarche de long terme, portée par la Direction Transformation et Technologies de la DSI d’AXA France, qui promeut l’excellence technique à travers des principes d’architecture solides, le respect des bonnes pratiques de développement, de sécurité et d’UX.
+\\
+\\
+L’ensemble des projets s’appuie sur les fondements du \textit{software craftsmanship}, une philosophie qui valorise le code de qualité, maintenable et évolutif. Des pratiques telles que le TDD (Test-Driven Development), le BDD (Behavior Driven Development), le clean code ou encore la revue systématique du code sont largement encouragées, afin d’assurer la fiabilité des livrables, de limiter la dette technique, et de favoriser la collaboration entre les membres de l’équipe.
+\\
+\\
+Une idée fortement ancrée dans la culture d’équipe est que le code ne doit pas simplement fonctionner, mais aussi être lisible, maintenable et compréhensible sur le long terme. Il est régulièrement rappelé qu’un bon développeur doit écrire son code comme s’il allait le relire dans un an : chaque portion doit pouvoir être comprise sans effort, même en dehors de son contexte initial. Cette exigence améliore considérablement l’embarquement des nouveaux membres et facilite les évolutions futures de l’application.
+
+\subsection{Tests unitaires}
+
+Chez AXA, les tests unitaires occupent une place essentielle dans le processus de développement. Ils permettent de valider de manière isolée la logique métier, d’assurer la stabilité de l’application en cas d’évolution, et de prévenir les régressions fonctionnelles. Leur écriture fait partie intégrante de notre quotidien en tant que développeurs~: dès qu’une nouvelle fonctionnalité est ajoutée, ou même lorsqu’il s’agit simplement de modifier un libellé ou un comportement mineur, des tests unitaires sont attendus. L’exigence en matière de qualité est telle que nous les écrivons nous-mêmes, sans les déléguer à une équipe externe. Dans certains cas, notamment lorsqu’on travaille sur des fonctionnalités complexes, il peut arriver que l’on commence par écrire les tests avant d’implémenter la logique (approche TDD), mais le plus souvent, les tests suivent l’implémentation. Les scénarios de tests peuvent aussi être discutés en amont lors des réunions dites ``3A'' (réunissant le Product Owner, le développeur, et le testeur), afin d’aligner les attentes fonctionnelles dès la conception.
+
+Sur la partie front-end, nous utilisons \textbf{Vitest} avec \textbf{React/TypeScript}. Les fichiers de test sont généralement nommés avec l’extension \texttt{.spec.tsx}. Pour simuler l’environnement applicatif, nous combinons \texttt{QueryClient} de Tanstack avec un \texttt{MemoryRouter} afin de rendre les composants dans un contexte proche de celui de la production. Les interactions avec le serveur sont simulées à l’aide de \textbf{Mock Service Worker (MSW)}, ce qui nous permet d’intercepter et de contrôler les réponses aux appels réseau selon les différents scénarios de test. Pour contrôler le comportement de certaines fonctions internes, nous utilisons \texttt{vi.spy}, qui permet de les espionner ou de les mocker de manière ciblée. J’ai eu l’occasion de rédiger moi-même plusieurs tests unitaires en front-end, notamment sur des composants dynamiques et des appels API.
+
+\begin{lstlisting}[language=JavaScript, caption={Test unitaire Vitest simulant le téléchargement d’un document.}, label={lst:vitest}]
+test('doit telecharger le document quand on click sur le lien Les concepts clefs de la finance durable', async () => {
+  server.use(
+    http.post(api.post.document(), async () => {
+      return HttpResponse.json(new DocumentResponseBuilder().sample().build());
+    }),
+  );
+
+  const user = userEvent.setup();
+  const labelRegExp = /Les concepts clefs de/;
+  const saveAsSpy = vi.spyOn(filesaver, 'saveAs');
+
+  renderWithRoute([generatePath(PATH_ROUTER.OFFRE, { idDossier: _idDossier })]);
+  await waitForAppToBeReady(screen);
+
+  const downloadLink = screen.getByText(labelRegExp);
+  await user.click(downloadLink);
+
+  expect(saveAsSpy).toHaveBeenCalledOnce();
+});
+\end{lstlisting}
+
+
+
+Côté back-end, les tests sont écrits en \textbf{.NET} à l’aide de \textbf{XUnit}. On y teste plusieurs types de composants, notamment les helpers (comme le générateur de numéro de dossier), les validators, les mappers, mais aussi les services métier et les repositories. L’outil \texttt{Moq} nous permet de simuler les dépendances extérieures, afin de se concentrer uniquement sur la logique à tester. Nous utilisons également des \texttt{Fixtures} pour construire des objets de test ou pour comparer les résultats attendus avec les résultats obtenus. Il est aussi fréquent d’utiliser un \texttt{setup} permettant de simuler des réponses à certains appels API.
+
+\begin{lstlisting}[language=CSharp, caption={Test XUnit simulant un appel à un client externe.}]
+[Fact]
+public async Task RefreshConnaissanceClientAsync_Should_Call_OrchestrateurClient()
+{
+    _orchestrateurClientMock
+        .Setup(m => m.GetConnaissanceClientRefreshAsync(DummyIdAbonne, OrigineDemande.Client, It.IsAny<CancellationToken>()))
+        .ReturnsAsync(Fixture.Create<ConnaissanceClientDto>());
+
+    await _vsupRepository.RefreshConnaissanceClientAsync(DummyIdAbonne, CancellationToken.None);
+
+    _orchestrateurClientMock.Verify(
+        m => m.GetConnaissanceClientRefreshAsync(DummyIdAbonne, OrigineDemande.Client, It.IsAny<CancellationToken>()),
+        Times.Once
+    );
+}
+\end{lstlisting}
+
+
+Le respect de la qualité des tests est également renforcé par les outils d’intégration continue. \textbf{SonarQube} est intégré dans nos pipelines CI/CD et vérifie automatiquement la couverture de code. Si cette couverture est inférieure à 80\,\%, la \textit{Pull Request} est automatiquement bloquée. De même, tous les tests sont exécutés à chaque build, et si un seul échoue, le pipeline échoue également. Cela garantit un haut niveau de fiabilité sur l’ensemble du code. Les tests sont organisés par composant, chaque composant ayant son propre dossier de tests, ce qui permet une meilleure lisibilité et maintenance de l’ensemble.
+
+\subsection{Tests d’intégration, fonctionnels et validation collaborative}
+
+Chez AXA, au-delà des tests unitaires, des tests d’intégration et fonctionnels sont également mis en place pour assurer une couverture plus large des cas d’usage de l’application. Leur objectif est de valider non seulement des blocs de logique isolés, mais aussi des parcours complets de l’utilisateur ou des interactions entre plusieurs composants. L’automatisation de ces tests est essentielle dans le pipeline CI/CD, afin de garantir une validation continue du comportement de l’application.
+
+Du côté front-end, l’outil Playwright est en cours d’intégration pour automatiser les tests UI. L’objectif est de simuler des parcours utilisateur réels directement dans le navigateur, en testant l’accessibilité, la navigation, les interactions et les affichages conditionnels. Ce travail est encore en cours de développement, mais vise à renforcer la fiabilité des interfaces visuelles et à détecter les régressions dès les premières phases du développement.
+
+Sur la partie back-end, une approche BDD (Behavior-Driven Development) est adoptée à l’aide de SpecFlow et Gherkin. Les développeurs rédigent les fichiers `.feature`
+\begin{lstlisting}[language=Gherkin, caption={Extrait de scénario Gherkin pour le remplacement de la propriété StatutMarital.}]
+Plan du scénario: Je remplace le StatutMarital par les autres valeurs possibles alors qu'il etait Marie
+
+  Soit un kyc1 existant
+    | IdAbonne | ... | StatutMarital | ... |
+    | 0379409504 | ... | Marie | ... |
+
+  Et l'adresse du kyc1
+    | Ligne2 | Ville | CodePostal |
+    | Rue Hassard | Paris | 75002 |
+
+  Et Je <Operation> la propriété StatutMarital du kyc1 avec le texte <StatutMarital>
+  Et Je supprime la propriété RegimeMatrimonial
+  Quand Je mets à jour le kyc1 "0379409504"
+  Alors J'obtiens une réponse "NoContent"
+  Et J'enregistre StatutMarital avec le texte "<StatutMarital>"
+
+Exemples:
+  | StatutMarital | Operation |
+  | Celibataire   | remplace  |
+  | Concubin      | remplace  |
+  | Veuf          | remplace  |
+\end{lstlisting}
+
+en langage naturel structuré (en utilisant les mots-clés \texttt{Soit}, \texttt{Et}, \texttt{Ou}, \texttt{Quand}, \texttt{Alors}) afin de décrire le comportement attendu des fonctionnalités. Ces scénarios sont ensuite relus et validés par les testeurs pour s’assurer qu’ils soient compréhensibles par tous. Une fois le scénario défini, nous préparons un contexte partagé, généralement sous forme de classe nommée \texttt{ScenarioContext}, qui permet de simuler une situation active dans l'application. Ensuite, les étapes décrites dans le fichier `.feature` sont reliées à des méthodes C\# via des fichiers de définition, dans lesquels on implémente concrètement la logique correspondant aux étapes \texttt{Quand} ou \texttt{Alors}. J’ai eu l’occasion de participer moi-même à l’écriture de scénarios et de bindings SpecFlow, notamment pour simuler des appels API ou des traitements métier complexes. Tous ces tests sont intégrés dans les pipelines de CI afin d’être automatiquement exécutés à chaque build.
+
+\begin{lstlisting}[language=CSharp, caption={Étapes C\# de SpecFlow liées au scénario Gherkin.}]
+[Then("la question patrimoine a bien été pré-renseignée à {string} dans le devoir de conseil")]
+public void ThenQyestionAcommeReponseOui(String reponseQuestionPatrimoine)
+{
+    var expectedOperations = new List<ConnaissanceClientDtoOperation>
+    {
+        new ConnaissanceClientDtoOperation
+        {
+            Path = "/DevoirDeConseil/20305810319",
+            Op = "replace",
+            From = null,
+            Value = reponseQuestionPatrimoine,
+        },
+    };
+
+    var actualOperations = apiXpContext.ScenarioContext.Get<IEnumerable<ConnaissanceClientDtoOperation>>("actualOperations");
+    actualOperations.Should().BeEquivalentTo(expectedOperations);
+}
+\end{lstlisting}
+
+
+En parallèle, un processus de validation collaborative est mis en œuvre à travers le système de Pull Requests sur Azure DevOps. Chaque contribution est soumise à au moins deux reviewers, dont les validations sont nécessaires pour que la PR soit éligible au merge. En cas de modification post-approbation, une nouvelle validation est obligatoire, ce qui garantit que chaque changement est contrôlé. Lors des revues de code, l'accent est principalement mis sur la lisibilité, la structure, le nommage, la maintenabilité et les bonnes pratiques de développement. Ce ne sont pas les fonctionnalités en elles-mêmes qui sont vérifiées à cette étape, car elles sont validées en phase de test. J’ai moi-même l’habitude de commenter les PRs, que ce soit pour poser des questions, proposer des améliorations, ou demander des clarifications sur certaines implémentations. De la même manière, je reçois régulièrement des retours constructifs sur mon code.
+
+SonarQube s’intègre dans ce processus en ajoutant automatiquement des remarques sur le code lors de l’analyse statique : présence de “magic numbers”, complexité cyclomatique excessive, longueurs de chaînes non respectées, ou autres anomalies. Cela complète la revue humaine en apportant un regard automatique sur la qualité du code.Ce dispositif global permet d’assurer à la fois la robustesse fonctionnelle, la lisibilité du code, et la conformité aux standards de qualité de l’entreprise.
+
+
+
+\end{document}
